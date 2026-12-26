@@ -1,0 +1,11 @@
+<%
+if (!Boolean.TRUE.equals(session.getAttribute("adminAuthenticated"))) {
+    response.sendRedirect("adminLogin.jsp");
+    return;
+}
+if (session.getAttribute("csrfToken") == null) {
+    byte[] csrfBytes = new byte[32];
+    new java.security.SecureRandom().nextBytes(csrfBytes);
+    session.setAttribute("csrfToken", java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(csrfBytes));
+}
+%>
